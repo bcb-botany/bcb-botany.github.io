@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" width="132" height="132" role="img" aria-label="Photograph placeholder">
+  <title>Photograph placeholder — to be provided</title>
+  <rect width="132" height="132" fill="#F2F1EA"/>
+  <g fill="#1B4332" fill-opacity="0.16">
+    <circle cx="66" cy="52" r="21"/>
+    <path d="M24 118c0-23 19-42 42-42s42 19 42 42v14H24v-14Z"/>
+  </g>
+  <g fill="none" stroke="#B08D57" stroke-width="1.6" stroke-linecap="round" opacity="0.9">
+    <path d="M66 20c0-7 5-12 12-13-.5 8-5 12-12 13Z"/>
+    <path d="M66 20c0-7-5-12-12-13 .5 8 5 12 12 13Z"/>
+  </g>
+</svg>

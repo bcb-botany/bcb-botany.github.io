@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Emblem placeholder for Bareilly College">
+  <title>Bareilly College — emblem placeholder</title>
+  <circle cx="52" cy="52" r="50" fill="#FFFFFF" stroke="#1B4332" stroke-width="2"/>
+  <circle cx="52" cy="52" r="44" fill="none" stroke="#B08D57" stroke-width="1"/>
+
+  <!-- laurel / leaf pair -->
+  <g fill="none" stroke="#1B4332" stroke-width="1.6" stroke-linecap="round">
+    <path d="M30 74c-6-12-5-24 3-33"/>
+    <path d="M74 74c6-12 5-24-3-33"/>
+  </g>
+  <g fill="#1B4332" opacity="0.85">
+    <path d="M31 66c-4-3-5-8-3-12 4 1 7 5 7 9 0 1.4-1.6 3.6-4 3Z"/>
+    <path d="M32 55c-3-4-3-9 0-12 3 2 5 6 4 10-.4 1.6-2.6 3-4 2Z"/>
+    <path d="M73 66c4-3 5-8 3-12-4 1-7 5-7 9 0 1.4 1.6 3.6 4 3Z"/>
+    <path d="M72 55c3-4 3-9 0-12-3 2-5 6-4 10 .4 1.6 2.6 3 4 2Z"/>
+  </g>
+
+  <!-- monogram -->
+  <text x="52" y="58" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" fill="#1B4332" letter-spacing="1">BC</text>
+  <text x="52" y="74" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="7.2" letter-spacing="2.2" fill="#B08D57">BAREILLY</text>
+</svg>

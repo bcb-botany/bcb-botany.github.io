@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800" role="img" aria-label="Portrait placeholder">
+  <title>Portrait placeholder — photograph to be provided</title>
+  <rect width="640" height="800" fill="#F2F1EA"/>
+
+  <!-- soft hatch -->
+  <g stroke="#1B4332" stroke-opacity="0.05" stroke-width="10">
+    <path d="M-100 100L740 -740M-100 300L740 -540M-100 500L740 -340M-100 700L740 -140M-100 900L740 60M-100 1100L740 260M-100 1300L740 460M-100 1500L740 660"/>
+  </g>
+
+  <!-- figure -->
+  <g fill="#1B4332" fill-opacity="0.14">
+    <circle cx="320" cy="330" r="104"/>
+    <path d="M132 700c0-104 84-188 188-188s188 84 188 188v40H132v-40Z"/>
+  </g>
+  <g fill="none" stroke="#1B4332" stroke-opacity="0.28" stroke-width="2">
+    <circle cx="320" cy="330" r="104"/>
+    <path d="M132 700c0-104 84-188 188-188s188 84 188 188v40"/>
+  </g>
+
+  <!-- small leaf mark -->
+  <g fill="none" stroke="#B08D57" stroke-width="2.4" stroke-linecap="round">
+    <path d="M320 96c0-26 18-46 44-52-2 28-18 46-44 52Z"/>
+    <path d="M320 96c0-26-18-46-44-52 2 28 18 46 44 52Z"/>
+    <path d="M320 96v22"/>
+  </g>
+
+  <text x="320" y="762" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" letter-spacing="5" fill="#667085">[ PHOTOGRAPH ]</text>
+</svg>
