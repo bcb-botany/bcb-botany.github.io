@@ -15,12 +15,13 @@
    11. Faculty
    12. Staff
    13. Facilities
-   14. Highlights
-   15. Contact
-   16. Footer
-   17. Modal
-   18. Motion & reveal
-   19. Responsive
+   14. Gallery
+   15. Highlights
+   16. Contact
+   17. Footer
+   18. Modal
+   19. Motion & reveal
+   20. Responsive
    ============================================================= */
 
 /* ------------------------------------------------------------
@@ -1092,7 +1093,166 @@ body.is-locked { overflow: hidden; }
 .facility p { color: var(--muted); font-size: 0.95rem; }
 
 /* ------------------------------------------------------------
-   14. Highlights
+   14. Gallery
+------------------------------------------------------------ */
+.section-gallery { background: var(--surface-alt); }
+
+.gallery-carousel {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.gallery-carousel:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* The photographs differ in shape, so each is fitted whole against
+   a dark ground rather than cropped to a common rectangle. A tall
+   photograph keeps its top and bottom; it simply sits narrower. */
+.gallery-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--primary-dark);
+    touch-action: pan-y;          /* the page still scrolls; we read the sideways drag */
+}
+
+.gallery-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s var(--ease);
+}
+
+.gallery-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.gallery-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* A photograph that fails to load says so, rather than leaving a
+   broken image on the page. */
+.gallery-slide.is-missing img { display: none; }
+.gallery-slide.is-missing::after {
+    content: "Photograph unavailable";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--accent-soft);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(8, 28, 21, 0.55);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.gallery-arrow:hover { background: var(--primary); border-color: var(--accent); }
+.gallery-arrow svg { width: 22px; height: 22px; }
+.gallery-arrow-prev { left: clamp(0.5rem, 2vw, 1.25rem); }
+.gallery-arrow-next { right: clamp(0.5rem, 2vw, 1.25rem); }
+
+.gallery-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.gallery-caption {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.gallery-count {
+    margin: 0;
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.gallery-thumbs {
+    display: flex;
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+    padding-bottom: var(--space-1);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.gallery-thumb {
+    flex: 0 0 auto;
+    width: 116px;
+    height: 74px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--primary-dark);
+    cursor: pointer;
+    opacity: 0.62;
+    transition: opacity 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-thumb:hover,
+.gallery-thumb:focus-visible { opacity: 1; }
+
+.gallery-thumb.is-active {
+    opacity: 1;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* On a narrow screen a 16:9 stage leaves the photographs very
+   small, so it is squared up a little and the furniture shrinks. */
+@media (max-width: 640px) {
+    .gallery-stage { aspect-ratio: 4 / 3; }
+    .gallery-arrow { width: 38px; height: 38px; }
+    .gallery-arrow svg { width: 18px; height: 18px; }
+    .gallery-thumb { width: 92px; height: 60px; }
+    .gallery-meta { flex-direction: column; gap: var(--space-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-slide { transition: none; }
+}
+
+/* ------------------------------------------------------------
+   15. Highlights
 ------------------------------------------------------------ */
 .highlights {
     background: var(--primary-dark);
@@ -1144,7 +1304,7 @@ body.is-locked { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------
-   15. Contact
+   16. Contact
 ------------------------------------------------------------ */
 .section-contact { background: var(--background); }
 
@@ -1208,10 +1368,31 @@ body.is-locked { overflow: hidden; }
     background: var(--primary);
     box-shadow: 0 0 0 6px rgba(27, 67, 50, 0.12);
 }
-.map-note p { font-size: 0.9rem; }
+.map-note p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+}
+.map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-soft);
+    padding-bottom: 2px;
+    transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.map-link:hover { color: var(--primary-dark); border-color: var(--accent); }
+.map-link svg { width: 15px; height: 15px; }
 
 /* ------------------------------------------------------------
-   16. Footer
+   17. Footer
 ------------------------------------------------------------ */
 .site-footer {
     background: var(--primary-dark);
@@ -1266,7 +1447,7 @@ body.is-locked { overflow: hidden; }
 .footer-bottom-note { letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.72rem; }
 
 /* ------------------------------------------------------------
-   17. Modal
+   18. Modal
 ------------------------------------------------------------ */
 .modal {
     position: fixed;
@@ -1531,7 +1712,7 @@ body.is-locked { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------
-   18. Motion & reveal
+   19. Motion & reveal
 ------------------------------------------------------------ */
 .js .reveal {
     opacity: 0;
@@ -1564,7 +1745,7 @@ body.is-locked { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------
-   19. Responsive
+   20. Responsive
 ------------------------------------------------------------ */
 @media (max-width: 1180px) {
     .hero-grid { grid-template-columns: 1fr 0.9fr; }

@@ -42,6 +42,7 @@
         <li><a class="nav-link" href="#faculty">Faculty</a></li>
         <li><a class="nav-link" href="#staff">Staff</a></li>
         <li><a class="nav-link" href="#facilities">Facilities</a></li>
+        <li><a class="nav-link" href="#gallery">Gallery</a></li>
         <li><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -62,6 +63,7 @@
         <li><a class="drawer-link" href="#faculty">Faculty</a></li>
         <li><a class="drawer-link" href="#staff">Staff</a></li>
         <li><a class="drawer-link" href="#facilities">Facilities</a></li>
+        <li><a class="drawer-link" href="#gallery">Gallery</a></li>
         <li><a class="drawer-link" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -361,6 +363,57 @@
     </div>
   </section>
 
+  <!-- ============================= GALLERY ============================= -->
+  <section class="section section-gallery" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-label">06 &mdash; Gallery</p>
+          <h2 class="section-title">Department Gallery</h2>
+          <span class="title-rule" aria-hidden="true"></span>
+          <p class="section-sub">Photographs from the Department and the College campus</p>
+        </div>
+      </div>
+
+      <div class="gallery reveal">
+        <div class="gallery-carousel" id="galleryCarousel" tabindex="0"
+             role="group" aria-roledescription="carousel"
+             aria-label="Photographs of the Department of Botany">
+
+          <div class="gallery-stage" id="galleryStage"></div>
+
+          <button class="gallery-arrow gallery-arrow-prev" id="galleryPrev" type="button"
+                  aria-label="Previous photograph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6"/>
+            </svg>
+          </button>
+
+          <button class="gallery-arrow gallery-arrow-next" id="galleryNext" type="button"
+                  aria-label="Next photograph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="gallery-meta">
+          <p class="gallery-caption" id="galleryCaption" aria-live="polite"></p>
+          <p class="gallery-count" id="galleryCount"></p>
+        </div>
+
+        <div class="gallery-thumbs" id="galleryThumbs" aria-label="Choose a photograph"></div>
+      </div>
+
+      <p class="empty-state" id="galleryEmpty" hidden>
+        No photographs have been added to the gallery yet.
+      </p>
+    </div>
+  </section>
+
+
   <!-- ============================= HIGHLIGHTS ============================= -->
   <section class="highlights" id="highlights" aria-label="Department highlights">
     <div class="container">
@@ -378,7 +431,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="section-label">06 &mdash; Contact</p>
+          <p class="section-label">07 &mdash; Contact</p>
           <h2 class="section-title">Contact the Department</h2>
           <span class="title-rule" aria-hidden="true"></span>
           <p class="section-sub">For academic and administrative enquiries</p>
@@ -390,6 +443,7 @@
           <h3 class="contact-heading">Department of Botany</h3>
           <address class="contact-address">
             Bareilly College<br>
+            First Kaalibadi, Rampur Garden<br>
             Bareilly, Uttar Pradesh (INDIA) &ndash; 243 001
           </address>
           <dl class="detail-list">
@@ -415,14 +469,26 @@
           </p>
         </div>
 
-        <div class="contact-map reveal" role="img" aria-label="Map placeholder. Location to be added once the address is confirmed.">
+        <div class="contact-map reveal">
           <svg class="map-lines" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M0 210h400M0 90h400M120 0v300M280 0v300" stroke="currentColor" stroke-width="1" fill="none"/>
             <path d="M0 150h400M200 0v300" stroke="currentColor" stroke-width="2" fill="none"/>
           </svg>
           <div class="map-note">
             <span class="map-pin" aria-hidden="true"></span>
-            <p><span class="placeholder">[Map / location to be added once the address is confirmed]</span></p>
+            <p>
+              Bareilly College<br>
+              First Kaalibadi, Rampur Garden, Bareilly &ndash; 243 001
+            </p>
+            <a class="map-link"
+               href="https://www.google.com/maps/search/?api=1&amp;query=Bareilly+College%2C+Rampur+Garden%2C+Bareilly%2C+Uttar+Pradesh+243001"
+               target="_blank" rel="noopener noreferrer">
+              Open in Maps
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6"/>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
@@ -439,6 +505,7 @@
       <img class="footer-emblem" src="assets/images/college/emblem.svg" alt="" width="48" height="48" loading="lazy">
       <p class="footer-dept">Department of Botany</p>
       <p class="footer-college">Bareilly College, Bareilly</p>
+      <p class="footer-line">First Kaalibadi, Rampur Garden, Bareilly, Uttar Pradesh &ndash; 243 001</p>
       <p class="footer-line">
         <a href="mailto:principalbareillycollege@gmail.com">principalbareillycollege@gmail.com</a>
         &middot;
@@ -461,7 +528,7 @@
       <ul>
         <li><a href="#staff">Staff</a></li>
         <li><a href="#facilities">Facilities</a></li>
-        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -525,6 +592,7 @@
 
 <script src="js/faculty.js"></script>
 <script src="js/staff.js"></script>
+<script src="js/gallery.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

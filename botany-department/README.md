@@ -28,12 +28,14 @@ botany-department/
 ├── js/
 │   ├── faculty.js        Faculty DATA + cards, filtering, profile modal
 │   ├── staff.js          Staff DATA + cards, filtering
+│   ├── gallery.js        Gallery PHOTOGRAPHS + the carousel
 │   └── main.js           Header, mobile menu, smooth scroll, scroll reveal
 ├── assets/
 │   ├── images/
 │   │   ├── college/      Emblem / logo
 │   │   ├── faculty/      Faculty photographs
 │   │   ├── staff/        Staff photographs
+│   │   ├── gallery/      Gallery photographs
 │   │   └── department/   Department and laboratory photographs
 │   └── icons/            Favicon
 └── README.md
@@ -56,6 +58,8 @@ and reproduced without alteration. Nothing on the site has been invented.
 | [`mjprudor.ac.in`](https://mjprudor.ac.in/) — Research Supervisors directory, M.J.P. Rohilkhand University | Seven faculty recognised as Ph.D. research supervisors, and the supervisor IDs quoted in the profile notes |
 | [`bcb.ac.in/contact-us`](https://bcb.ac.in/contact-us/) | Postal address, College office phone and e-mail, office hours |
 | Faculty profile form supplied by Dr. (Mrs.) Shalini Saxena (received 2026-08-28) | Her qualifications, specialization, education, research interests, teaching experience, award, activity counts, 28 published papers, and her full-resolution photograph |
+| Eight photographs supplied by the Department (received 2026-08-28) | The whole of the Gallery section |
+| Street address supplied by the Department (received 2026-08-28) | First Kaalibadi, Rampur Garden — the Contact card, the map panel and the footer |
 | Faculty profile form supplied by Dr. Vinay Kumar Singh (received 2026-08-28) | His title, qualifications, specialization, contact details, education, research interests, teaching experience, Board of Studies membership, activity counts, 13 books and chapters, 12 published papers, 8 seminar and conference entries, and his full-resolution photograph |
 
 ### Still awaiting official departmental data
@@ -70,7 +74,6 @@ underline, and has **not** been guessed at:
 | `index.html` — Head of Department | Qualification, specialization, message from the Head |
 | `index.html` — Facilities | Description of each facility (or remove cards that do not apply) |
 | `index.html` — Highlights | Number of laboratories |
-| `index.html` — Contact | Map / location |
 | `js/faculty.js` | `qualification` and `specialization` for every member **except Dr. (Mrs.) Shalini Saxena and Dr. Vinay Kumar Singh**; contact details for the three still listed as "Shri" |
 | `js/staff.js` | The whole `staff` array — see below |
 
@@ -93,6 +96,16 @@ underline, and has **not** been guessed at:
    three Book Saga Publications titles. That is what his profile form states, and it has
    been transcribed as given rather than corrected. Worth checking with him before the
    page goes live.
+
+### About the gallery captions
+
+The eight gallery photographs arrived without dates, event names or the names of
+anyone in them. Their captions therefore describe **only what each photograph plainly
+shows** — "a felicitation in the departmental garden", not a named occasion — and no
+date has been attached to any of them. When the Department confirms what each
+photograph records, edit the `caption` text in `js/gallery.js`; nothing else needs to
+change. The one photograph clearly older than the rest is captioned simply as being
+from earlier years, because its year was not supplied.
 
 ### About the photographs
 
@@ -182,7 +195,37 @@ and the counts all start working again — `category` must be `laboratory-staff`
 `lab-attendants` or `other-employees`. The expected shape is documented at the top of
 the file.
 
-## 6. Adding photographs
+## 6. Updating the gallery
+
+Open `js/gallery.js` and edit the `gallery` array at the top. The carousel, the
+caption, the counter and the thumbnail strip are all generated from it.
+
+```javascript
+{
+    id: 1,
+    image: "assets/images/gallery/department-gathering.jpg",
+    caption: "Faculty, staff and guests gathered outside the Department of Botany",
+    alt: "A large group of faculty, staff and guests standing outside the ..."
+}
+```
+
+- Order in the array is the order in the carousel.
+- `caption` is the line printed under the photograph; `alt` is read aloud by screen
+  readers and shown if the file is missing. Write both in plain characters.
+- Photographs of different shapes can sit side by side. Each is fitted **whole** inside
+  the stage rather than cropped to it, so a tall photograph keeps its top and bottom and
+  simply sits narrower against the dark ground.
+- Emptying the array is safe: the carousel is removed and a plain notice takes its place.
+
+The carousel is driven by the arrows, the thumbnails, the left and right arrow keys, and
+a sideways swipe on a touch screen. It does **not** advance on its own — an institutional
+page should not move under the reader — so there is no timer to configure.
+
+The eight supplied photographs were resized to at most 1600 px on the long edge and
+saved as JPEG, which brought them from 16.6 MB to 1.86 MB in total. Every image except
+the first loads lazily.
+
+## 7. Adding photographs
 
 Place files in the matching folder and point the entry's `image` at them:
 
@@ -191,6 +234,7 @@ Place files in the matching folder and point the entry's `image` at them:
 | Faculty portrait | `assets/images/faculty/` | square, 240 × 240 px or larger |
 | Staff portrait | `assets/images/staff/` | 400 × 400 px |
 | Department / hero photograph | `assets/images/department/` | 1600 × 1200 px (4:3) |
+| Gallery photograph | `assets/images/gallery/` | up to 1600 px on the long edge, any shape |
 | College emblem | `assets/images/college/` | square, SVG or PNG |
 
 Use `.webp` where possible, otherwise optimised `.jpg`. Keep files under ~300 KB.
@@ -203,7 +247,7 @@ inside `<figure class="hero-figure">` in `index.html`.
 
 ---
 
-## 7. Changing the colours or typography
+## 8. Changing the colours or typography
 
 All design tokens are CSS variables at the top of `css/style.css`:
 
@@ -228,12 +272,14 @@ do not load.
 
 ---
 
-## 8. Features
+## 9. Features
 
 - Sticky header that becomes compact on scroll, with an active-section indicator
 - Animated mobile navigation drawer (focus-trapped, closes on Escape)
 - Smooth scrolling with correct sticky-header offset
 - Faculty filtering by designation, staff filtering by category
+- Gallery carousel driven by arrows, thumbnails, arrow keys and touch swipe, with no
+  autoplay and no library
 - Accessible faculty profile modal — close button, Escape key, click outside, focus return
 - Scroll-reveal animations via `IntersectionObserver`
 - Full support for `prefers-reduced-motion: reduce`
@@ -241,7 +287,7 @@ do not load.
 - Semantic HTML, one `<h1>`, ARIA labels, visible focus states, lazy-loaded images
 - Print stylesheet, so the page prints as a clean departmental handout
 
-## 9. Browser support
+## 10. Browser support
 
 Current versions of Chrome, Edge, Firefox and Safari.
 
