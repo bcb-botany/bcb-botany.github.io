@@ -50,6 +50,12 @@ disagree — a slightly soft photograph of an important occasion is worth more
 than a sharp photograph of nothing. The buttons along the top (*Tick all*,
 *Untick all*, *Tick only unflagged*) move quickly through a large batch.
 
+**Check which way up each photograph is.** Photographs sent over WhatsApp lose the
+tag that records how the camera was held, so a landscape photograph often arrives on
+its side and there is nothing for the software to read. Press **Rotate** on a card
+until it looks right — it cycles 90°, 180°, 270° and back — and the photograph is
+turned for real when it is published.
+
 Write each caption as it should read under the photograph on the site,
 describing what it shows — *"Students planting a sapling in the departmental
 garden"*. Don't claim a date or an occasion you aren't sure of.
@@ -94,8 +100,9 @@ git clean -i botany-department/assets/images/gallery/
 - **EXIF is dropped.** Camera and GPS tags in phone photographs are not carried
   into the published files, so a photograph taken on a phone doesn't publish
   the location it was taken at.
-- **Rotation is honoured.** A portrait photograph that a camera stored sideways
-  comes out the right way up.
+- **Rotation is honoured.** Where a camera left an orientation tag it is applied
+  automatically. Where there is none — anything that came through WhatsApp — use the
+  **Rotate** button on the review page, and the turn is baked into the published file.
 - **Nothing is overwritten.** A name already in use gets `-2`, `-3` and so on.
   Running the same selection twice gives you duplicates rather than clobbering
   anything, so check `git status` afterwards.

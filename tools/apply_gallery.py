@@ -44,6 +44,9 @@ INCOMING = os.path.join(HERE, "_incoming")
 GALLERY_DIR = os.path.join(ROOT, "botany-department", "assets", "images", "gallery")
 GALLERY_JS = os.path.join(ROOT, "botany-department", "js", "gallery.js")
 
+# Clockwise degrees -> the exact transpose that achieves it.
+TURNS = {90: Image.ROTATE_270, 180: Image.ROTATE_180, 270: Image.ROTATE_90}
+
 MAX_EDGE = 1600
 QUALITY = 82
 CAROUSEL_COMFORTABLE = 25       # past this a carousel stops being browsable
@@ -169,6 +172,14 @@ def main():
         img = ImageOps.exif_transpose(img)
         if img.mode != "RGB":
             img = img.convert("RGB")
+
+        # Turn it the way the review page was showing it. A photograph that
+        # arrived without an orientation tag - anything sent over WhatsApp -
+        # can only be put right by eye, so this is where that decision lands.
+        turn = int(item.get("rotate") or 0) % 360
+        if turn:
+            img = img.transpose(TURNS[turn])
+
         before = img.size
         img.thumbnail((MAX_EDGE, MAX_EDGE), Image.LANCZOS)
 
@@ -179,9 +190,10 @@ def main():
             note = "  (not written)"
         else:
             note = "  %5.0f KB" % (os.path.getsize(out) / 1024)
-        print("  %-46s %sx%s -> %sx%s%s"
+        print("  %-46s %sx%s -> %sx%s%s%s"
               % (os.path.basename(out), before[0], before[1],
-                 img.size[0], img.size[1], note))
+                 img.size[0], img.size[1],
+                 ("  turned %d" % turn) if turn else "", note))
 
         # The alt text defaults to the caption, which describes the photograph
         # accurately; edit it in gallery.js if a fuller description is wanted.

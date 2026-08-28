@@ -239,6 +239,11 @@ REVIEW_TEMPLATE = r"""<!DOCTYPE html>
   .idx{font-weight:600;font-size:.82rem}
   label.keep{display:flex;align-items:center;gap:7px;font-weight:600;font-size:.9rem;cursor:pointer}
   label.keep input{width:18px;height:18px;accent-color:var(--primary);cursor:pointer}
+  .tools{display:flex;align-items:center;gap:8px}
+  .rot{background:#fff;border:1px solid var(--border);border-radius:4px;
+       padding:5px 10px;font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
+  .rot:hover{border-color:var(--primary);color:var(--primary)}
+  .rot b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
   .flags{display:flex;flex-wrap:wrap;gap:5px}
   .flag{background:var(--warn-bg);color:var(--warn);border:1px solid #E8D9B5;
         border-radius:3px;padding:1px 7px;font-size:.72rem;font-weight:600;letter-spacing:.03em}
@@ -271,6 +276,10 @@ REVIEW_TEMPLATE = r"""<!DOCTYPE html>
     <b>Tick what is worth publishing, and give each ticked photograph a caption.</b>
     Flagged photographs start unticked - a flag is a suggestion, not a verdict, so tick one
     back on whenever you disagree. Click any photograph to see it full size.
+    <b>Check which way up each one is</b> - photographs
+    that arrive over WhatsApp often lose the tag that says how the camera was held, so a
+    landscape photograph can come through on its side. Press <b>Rotate</b> until it looks
+    right; the photograph is turned for real when it is published.
     Write the caption as it should read under the photograph on the site, describing what it
     shows: <i>"Students planting a sapling in the departmental garden"</i>. Your ticks and
     captions are remembered in this browser, so you can close the page and come back.
@@ -292,8 +301,8 @@ try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved
 
 ITEMS.forEach(it => {
   const s = saved[it.file];
-  if (s) { it.keep = !!s.keep; it.caption = s.caption || ''; }
-  else   { it.caption = ''; }
+  if (s) { it.keep = !!s.keep; it.caption = s.caption || ''; it.rot = s.rot || 0; }
+  else   { it.caption = ''; it.rot = 0; }
 });
 
 const grid = document.getElementById('grid');
@@ -308,9 +317,12 @@ grid.innerHTML = ITEMS.map((it, i) => `
         <span class="idx">#${String(i + 1).padStart(2, '0')}</span>
         <span class="name">${esc(it.file)}</span>
       </div>
-      <label class="keep">
-        <input type="checkbox" data-keep="${i}" ${it.keep ? 'checked' : ''}> Keep
-      </label>
+      <div class="tools">
+        <label class="keep">
+          <input type="checkbox" data-keep="${i}" ${it.keep ? 'checked' : ''}> Keep
+        </label>
+        <button type="button" class="rot" data-rot="${i}">Rotate <b data-rotlabel="${i}"></b></button>
+      </div>
       ${it.flags.length ? `<div class="flags">${it.flags.map(f => `<span class="flag">${esc(f)}</span>`).join('')}</div>` : ''}
       ${it.duplicate_of ? `<div class="stats">near-duplicate of ${esc(it.duplicate_of)}</div>` : ''}
       <div class="stats">
@@ -328,8 +340,31 @@ grid.innerHTML = ITEMS.map((it, i) => `
 
 const persist = () => {
   const out = {};
-  ITEMS.forEach(it => { out[it.file] = { keep: it.keep, caption: it.caption }; });
+  ITEMS.forEach(it => { out[it.file] = { keep: it.keep, caption: it.caption, rot: it.rot }; });
   try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
+};
+
+// Turning the preview. The thumbnail is redrawn on a canvas from the
+// untouched original each time, so repeated turns never soften it.
+const ORIGINAL = ITEMS.map(it => it.thumb);
+
+const redraw = (i) => {
+  const item = ITEMS[i];
+  const target = grid.querySelector(`[data-card="${i}"] .shot img`);
+  if (!item.rot) { target.src = ORIGINAL[i]; return; }
+  const img = new Image();
+  img.onload = () => {
+    const swap = (item.rot === 90 || item.rot === 270);
+    const c = document.createElement('canvas');
+    c.width  = swap ? img.height : img.width;
+    c.height = swap ? img.width  : img.height;
+    const g = c.getContext('2d');
+    g.translate(c.width / 2, c.height / 2);
+    g.rotate(item.rot * Math.PI / 180);
+    g.drawImage(img, -img.width / 2, -img.height / 2);
+    target.src = c.toDataURL('image/jpeg', 0.72);
+  };
+  img.src = ORIGINAL[i];
 };
 
 const refresh = () => {
@@ -338,6 +373,7 @@ const refresh = () => {
     card.classList.toggle('dropped', !it.keep);
     const box = card.querySelector('[data-caption]');
     box.classList.toggle('missing', it.keep && !it.caption.trim());
+    card.querySelector(`[data-rotlabel="${i}"]`).textContent = it.rot ? it.rot + '\u00B0' : '';
   });
   const kept = ITEMS.filter(i => i.keep).length;
   const missing = ITEMS.filter(i => i.keep && !i.caption.trim()).length;
@@ -356,11 +392,21 @@ grid.addEventListener('input', e => {
   if (c !== undefined) { ITEMS[+c].caption = e.target.value; refresh(); }
 });
 
+grid.addEventListener('click', e => {
+  const r = e.target.closest('[data-rot]');
+  if (!r) return;
+  const i = +r.dataset.rot;
+  ITEMS[i].rot = (ITEMS[i].rot + 90) % 360;
+  redraw(i);
+  refresh();
+});
+
 const big = document.getElementById('big');
 grid.addEventListener('click', e => {
   const z = e.target.closest('[data-zoom]');
   if (!z) return;
-  big.querySelector('img').src = ITEMS[+z.dataset.zoom].thumb;
+  // show whatever the card is showing, turns included
+  big.querySelector('img').src = grid.querySelector(`[data-card="${+z.dataset.zoom}"] .shot img`).src;
   big.showModal();
 });
 big.addEventListener('click', () => big.close());
@@ -387,7 +433,7 @@ document.getElementById('save').onclick = () => {
 
   const blob = new Blob([JSON.stringify({
     generated: new Date().toISOString(),
-    photographs: kept.map(i => ({ file: i.file, caption: i.caption.trim() }))
+    photographs: kept.map(i => ({ file: i.file, caption: i.caption.trim(), rotate: i.rot || 0 }))
   }, null, 2)], { type: 'application/json' });
 
   const a = document.createElement('a');
