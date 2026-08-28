@@ -126,6 +126,15 @@ const gallery = [
         return;
     }
 
+    // A caption still wrapped in [brackets] is marked as awaiting official
+    // data, the same as the bracketed fields on the faculty cards. The
+    // gallery tool writes one when a photograph is published without a
+    // caption of its own.
+    const isPlaceholder = (value = '') => /^\s*\[.*\]\s*$/.test(String(value));
+    const field = (value) => isPlaceholder(value)
+        ? `<span class="placeholder">${esc(value)}</span>`
+        : esc(value);
+
     const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* -- build ---------------------------------------------- */
@@ -185,7 +194,7 @@ const gallery = [
             else tab.removeAttribute('aria-current');
         });
 
-        caption.textContent = gallery[target].caption;
+        caption.innerHTML  = field(gallery[target].caption);
         count.textContent   = `${target + 1} / ${total}`;
 
         // Keep the active thumbnail in view on narrow screens.

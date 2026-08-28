@@ -1,0 +1,10 @@
+# Gallery review tooling — working files only, never part of the website.
+# The photographs you are still deciding about, the generated review page and
+# the selection it produces all stay on your machine.
+tools/_incoming/
+tools/review.html
+tools/selection.json
+
+# Python
+__pycache__/
+*.pyc

@@ -225,6 +225,19 @@ The eight supplied photographs were resized to at most 1600 px on the long edge 
 saved as JPEG, which brought them from 16.6 MB to 1.86 MB in total. Every image except
 the first loads lazily.
 
+### Adding a batch of photographs
+
+Adding two or three by hand is easy enough. For a batch off a camera or a phone, there
+are two scripts in [`tools/`](../tools/README.md): the first measures every photograph,
+flags the blurry, dark, low-resolution and near-duplicate ones, and builds a review page
+where you tick the keepers and type their captions; the second resizes only those and
+writes them into `gallery.js` for you. They are maintenance tools run on your own
+machine — **the website still has no build step**, and you never have to use them.
+
+A caption left empty is published as `[Caption to be provided]` and shows in the same
+awaiting-information style as the bracketed fields elsewhere on the site, so an
+unfinished caption is visible rather than silently wrong.
+
 ## 7. Adding photographs
 
 Place files in the matching folder and point the entry's `image` at them:
