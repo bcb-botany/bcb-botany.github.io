@@ -87,6 +87,138 @@ const gallery = [
         image: "assets/images/gallery/college-clock-tower.jpg",
         caption: "The clock tower of Bareilly College",
         alt: "The red brick clock tower of Bareilly College rising above the trees of the campus against a bright sky."
+    },
+    {
+        id: 9,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-17-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 10,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-18-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 11,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-19-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 12,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-19-pm-2.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 13,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-19-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 14,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-22-pm-2.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 15,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-23-pm-2.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 16,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-23-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 17,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-25-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 18,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-25-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 19,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-26-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 20,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-29-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 21,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-31-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 22,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-33-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 23,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-35-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 24,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-35-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 25,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-37-pm-2.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 26,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-37-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 27,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-39-pm-2.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 28,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-45-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 29,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-47-pm-1.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
+    },
+    {
+        id: 30,
+        image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-48-pm.jpg",
+        caption: "[Caption to be provided]",
+        alt: "[Caption to be provided]"
     }
 ];
 
