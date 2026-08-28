@@ -56,6 +56,7 @@ and reproduced without alteration. Nothing on the site has been invented.
 | [`mjprudor.ac.in`](https://mjprudor.ac.in/) — Research Supervisors directory, M.J.P. Rohilkhand University | Seven faculty recognised as Ph.D. research supervisors, and the supervisor IDs quoted in the profile notes |
 | [`bcb.ac.in/contact-us`](https://bcb.ac.in/contact-us/) | Postal address, College office phone and e-mail, office hours |
 | Faculty profile form supplied by Dr. (Mrs.) Shalini Saxena (received 2026-08-28) | Her qualifications, specialization, education, research interests, teaching experience, award, activity counts, 28 published papers, and her full-resolution photograph |
+| Faculty profile form supplied by Dr. Vinay Kumar Singh (received 2026-08-28) | His title, qualifications, specialization, contact details, education, research interests, teaching experience, Board of Studies membership, activity counts, 13 books and chapters, 12 published papers, 8 seminar and conference entries, and his full-resolution photograph |
 
 ### Still awaiting official departmental data
 
@@ -70,20 +71,28 @@ underline, and has **not** been guessed at:
 | `index.html` — Facilities | Description of each facility (or remove cards that do not apply) |
 | `index.html` — Highlights | Number of laboratories |
 | `index.html` — Contact | Map / location |
-| `js/faculty.js` | `qualification` and `specialization` for every member **except Dr. (Mrs.) Shalini Saxena**; contact details for the four listed as "Shri" |
+| `js/faculty.js` | `qualification` and `specialization` for every member **except Dr. (Mrs.) Shalini Saxena and Dr. Vinay Kumar Singh**; contact details for the three still listed as "Shri" |
 | `js/staff.js` | The whole `staff` array — see below |
 
-### Two points to reconcile with the Department
+### Three points to reconcile with the Department
 
-1. **Four members have no photograph and no contact details.** The College lists
-   Sanjay Singh, Gaurav Kumar, Ragib Hussain and Vinay Kumar Singh as "Shri", with a
-   generic icon in place of a portrait. Their cards show a monogram instead. The
-   University supervisor directory lists two of them with a doctorate and with contact
-   details the College page does not carry; those are recorded as comments at the top
-   of `js/faculty.js` rather than published as fact.
+1. **Three members have no photograph and no contact details.** The College lists
+   Sanjay Singh, Gaurav Kumar and Ragib Hussain as "Shri", with a generic icon in
+   place of a portrait. Their cards show a monogram instead. The University supervisor
+   directory lists Gaurav Kumar with a doctorate and with contact details the College
+   page does not carry; those are recorded as a comment at the top of `js/faculty.js`
+   rather than published as fact. Vinay Kumar Singh was in the same position until his
+   own profile form confirmed the doctorate and his contact details, so his entry now
+   reads **Dr. Vinay Kumar Singh** and carries them. **The College's own Botany page
+   still lists him as "Shri" and should be corrected to match.**
 2. **Some contact details disagree between the two sources.** Where they do, the
    College page has been treated as authoritative. The alternatives are listed in the
    same comment block.
+3. **Three ISBNs repeat across different titles** in Dr. Vinay Kumar Singh's book list —
+   `978-93-93248-87-9` on two Neel Kamal Prakashan titles and `978-81-968885-0-3` on
+   three Book Saga Publications titles. That is what his profile form states, and it has
+   been transcribed as given rather than corrected. Worth checking with him before the
+   page goes live.
 
 ### About the photographs
 
@@ -95,9 +104,10 @@ frame, where the low resolution would be obvious. If the Department can supply
 higher-resolution photographs, drop them into `assets/images/faculty/` over the existing
 files and they will simply look sharper — no code change is needed.
 
-Dr. (Mrs.) Shalini Saxena supplied her own photograph, so `shalini-saxena.jpg` is a
-full-resolution 480 × 480 crop and is visibly sharper than the rest. That is what every
-portrait should look like once the other members send theirs in.
+Dr. (Mrs.) Shalini Saxena and Dr. Vinay Kumar Singh supplied their own photographs, so
+`shalini-saxena.jpg` (480 × 480) and `vinay-singh.jpg` (889 × 1028, taken from his profile
+form) are full resolution and visibly sharper than the rest. That is what every portrait
+should look like once the other members send theirs in.
 
 ---
 
@@ -124,9 +134,9 @@ generated from it.
 - `category` must be one of the three values above — it drives the filter buttons.
 - An `email` containing `@` automatically becomes a clickable `mailto:` link, and a
   `phone` containing digits becomes a `tel:` link.
-- An empty `image` shows a monogram of the member's initials, which is what the four
+- An empty `image` shows a monogram of the member's initials, which is what the three
   members without a published photograph currently get. Honorifics are skipped, so
-  "Shri Vinay Kumar Singh" becomes **VK**.
+  "Shri Sanjay Singh" becomes **SS**.
 - Text left in `[brackets]` is automatically styled as awaiting-information.
 
 ### Full profiles
@@ -136,21 +146,31 @@ in the View Profile window and is skipped entirely when absent, so a short entry
 full one both look right:
 
 ```javascript
-education:    [ { degree, institution, year, detail } ],
-research:     [ "paragraph", ... ],          // research interests, in prose
-teaching:     [ "paragraph", ... ],          // teaching experience and courses
-awards:       [ "Award name, awarding body (year)", ... ],
-activities:   [ { label, value } ],          // publication / activity counts
-publications: [ { year, title, journal, issn, coauthors } ]
+education:     [ { degree, institution, year, detail } ],
+research:      [ "paragraph", ... ],          // research interests, in prose
+teaching:      [ "paragraph", ... ],          // teaching experience and courses
+awards:        [ "Award name, awarding body (year)", ... ],
+service:       [ "Public / University service or consulting", ... ],
+activities:    [ { label, value } ],          // publication / activity counts
+books:         [ { year, title, publisher, isbn, coauthors } ],
+publications:  [ { year, title, journal, issn, coauthors } ],
+presentations: [ "Seminar / conference paper or attendance", ... ]
 ```
 
-`js/faculty.js` entry 6, **Dr. (Mrs.) Shalini Saxena**, is filled in from the faculty
-profile form she supplied and is the working example — copy its shape when the other
-members return theirs. Write plain characters in these strings (`&`, `—`, `'`), not HTML
-entities: the renderer escapes everything, so an entity would show as literal text.
+`books` and `publications` share one citation layout, so a book row prints its publisher
+and ISBN exactly where a paper row prints its journal and ISSN. Both headings show a
+count, so **Books & Chapters (13)** and **Published Papers (12)** tell the reader the size
+of the list before they scroll it. Leave `isbn` or `issn` out where the form gives none.
 
-Her form also carries a residential address and a landline. Those are **deliberately not
-published**; only the mobile number the College already lists is on the site.
+`js/faculty.js` entries 6 and 10, **Dr. (Mrs.) Shalini Saxena** and **Dr. Vinay Kumar
+Singh**, are filled in from the faculty profile forms they supplied and are the working
+examples — copy either shape when the other members return theirs. Entry 6 carries an
+award and a long paper list; entry 10 adds the books, service and conference blocks.
+Write plain characters in these strings (`&`, `—`, `'`), not HTML entities: the renderer
+escapes everything, so an entity would show as literal text.
+
+Both forms also carry a residential address and a landline. Those are **deliberately not
+published**; only the mobile numbers are on the site.
 
 ## 5. Updating staff
 

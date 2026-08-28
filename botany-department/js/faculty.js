@@ -26,14 +26,18 @@
      research       [ "paragraph", ... ]   research interests, in prose
      teaching       [ "paragraph", ... ]   teaching experience and courses
      awards         [ "Award name, awarding body (year)", ... ]
+     service        [ "Public / University service or consulting", ... ]
      activities     [ { label, value } ]   publication / activity counts
+     books          [ { year, title, publisher, isbn, coauthors } ]
      publications   [ { year, title, journal, issn, coauthors } ]
+     presentations  [ "Seminar / conference paper or attendance", ... ]
 
-   Dr. (Mrs.) Shalini Saxena is filled in from the faculty profile form
-   she supplied (received 2026-08-28); her photograph is her own, at full
-   resolution. Use her entry as the model when the other members send
-   theirs in. Her residential address and landline are on that form but
-   are deliberately NOT published here.
+   Dr. (Mrs.) Shalini Saxena (entry 6) and Dr. Vinay Kumar Singh (entry 10)
+   are filled in from the faculty profile forms they supplied (both received
+   2026-08-28); their photographs are their own, at full resolution. Use
+   either entry as the model when the other members send theirs in. Their
+   residential addresses and landlines are on those forms but are
+   deliberately NOT published here.
 
    -------------------------------------------------------------
    WHERE THIS DATA CAME FROM
@@ -49,19 +53,24 @@
        M.J.P. Rohilkhand University, Bareilly (mjprudor.ac.in)
        — recognition as Ph.D. research supervisor and the supervisor
          IDs quoted in the bios.
+   [4] Faculty profile forms supplied by the members themselves
+       — Dr. (Mrs.) Shalini Saxena and Dr. Vinay Kumar Singh.
 
    STILL AWAITING OFFICIAL DEPARTMENTAL DATA
    Qualification and specialization are published nowhere in the sources
-   above, so they remain in [brackets]. Nothing has been invented.
+   above, so they remain in [brackets] for everyone who has not returned
+   a profile form. Nothing has been invented.
 
-   Four members are listed by the College as "Shri", with no photograph
-   and no contact details; those fields are left bracketed. The University
-   supervisor directory [3] lists two of them with a doctorate and with
-   contact details the College page does not carry. These are recorded
-   here as comments so the Department can reconcile them, rather than
-   published on the site as fact:
-       Gaurav Kumar      — "Dr.", 9958947893, gauravkumar.bhu@gmail.com
-       Vinay Kumar Singh — "Dr.", 9628114215, singh.vinayks@gmail.com
+   Three members are still listed by the College as "Shri", with no
+   photograph and no contact details; those fields are left bracketed.
+   The University supervisor directory [3] lists one of them with a
+   doctorate and with contact details the College page does not carry.
+   These are recorded here as a comment so the Department can reconcile
+   them, rather than published on the site as fact:
+       Gaurav Kumar — "Dr.", 9958947893, gauravkumar.bhu@gmail.com
+   Vinay Kumar Singh was in that position too until his own profile form
+   [4] confirmed the doctorate, the mobile number and the e-mail address,
+   so entry 10 now carries them.
    The same directory also shows different numbers for two members
    (Shalini Saxena 8006865859; Neeraj Pal Malik 7017980402) and a
    rediffmail address for Rajeev Kumar Yadav. The College page has been
@@ -252,15 +261,96 @@ const faculty = [
     },
     {
         id: 10,
-        name: "Shri Vinay Kumar Singh",
+        name: "Dr. Vinay Kumar Singh",
         designation: "Assistant Professor",
         category: "assistant-professor",
-        qualification: "[Qualification]",
-        specialization: "[Specialization]",
-        email: "[Official Email]",
-        phone: "[Contact Number]",
-        image: "",
-        bio: "Assistant Professor in the Department of Botany, Bareilly College, Bareilly. Recognised Ph.D. research supervisor in Plant Science under Mahatma Jyotiba Phule Rohilkhand University, Bareilly (supervisor ID 25SUP0053)."
+        qualification: "M.Sc. (Botany), Ph.D., UGC–CSIR NET (JRF & Lectureship)",
+        specialization: "Plant Taxonomy & Systematics",
+        email: "singh.vinayks@gmail.com",
+        phone: "+91 9628114215",
+        image: "assets/images/faculty/vinay-singh.jpg",
+        bio: "Assistant Professor in the Department of Botany, Bareilly College, Bareilly, since June 2022. Recognised Ph.D. research supervisor in Plant Science under Mahatma Jyotiba Phule Rohilkhand University, Bareilly (supervisor ID 25SUP0053).",
+        education: [
+            {
+                degree: "Ph.D.",
+                institution: "Banaras Hindu University, Uttar Pradesh",
+                year: "2023",
+                detail: "Thesis: Eudicot Flora of Chandraprabha Wildlife Sanctuary including Barcoding of family Fabaceae"
+            },
+            {
+                degree: "UGC–CSIR NET (JRF & Lectureship)",
+                institution: "Life Science",
+                year: "2016"
+            },
+            {
+                degree: "M.Sc. (Botany)",
+                institution: "Banaras Hindu University, Uttar Pradesh",
+                year: "2016"
+            },
+            {
+                degree: "B.Sc.",
+                institution: "Munishwar Dutt Snatkottar Mahavidyalaya, Pratapgarh (affiliated to Dr. Ram Manohar Lohia Avadh University, Ayodhya)",
+                year: "2014",
+                detail: "Botany, Zoology, Chemistry"
+            }
+        ],
+        research: [
+            "Plant taxonomy and systematics; floristic diversity and biodiversity assessment; angiosperm taxonomy, with special reference to Northern India; invasive plant biology; ethnobotany and medicinal plants; climbers and plant diversity studies; molecular phylogeny and DNA-based taxonomy; conservation biology."
+        ],
+        teaching: [
+            "Teaching undergraduate and postgraduate courses in Botany at Bareilly College since 10 June 2022.",
+            "Departmental duties cover teaching, practical training, evaluation and academic responsibilities."
+        ],
+        service: [
+            "Invited Member, Board of Studies (Botany), Mahatma Jyotiba Phule Rohilkhand University, Bareilly (2023) — contributed to the development of the M.Sc. Botany syllabus in accordance with NEP 2020."
+        ],
+        activities: [
+            { label: "Papers in international journals", value: 3 },
+            { label: "Papers in other journals", value: 9 },
+            { label: "Chapters in edited books", value: 8 },
+            { label: "Books (co-authored)", value: 5 },
+            { label: "Papers presented at seminars", value: 3 },
+            { label: "Seminars / conferences attended", value: 5 }
+        ],
+        books: [
+            { year: "2026", title: "The Nexus of Climate Change, Displacement, and Systemic Vulnerability in India", publisher: "Crown Publishing", isbn: "978-93-7424-078-6", coauthors: "Nilam" },
+            { year: "2025", title: "Cadmium: Uptake, Toxicity, and Tolerance in Crop Plants and Management of Cd-Contaminated Soil", publisher: "Springer", isbn: "978-981-96-6098-8", coauthors: "Sharfa Naaz, Ragib Husain, Swati Sachdev, Pransu Srivastava & Mohammad Israil Ansari" },
+            { year: "2025", title: "Objective Botany: Learn Botany through MCQs (4th ed.)", publisher: "Agam Publishers", isbn: "978-93-3431-067-2", coauthors: "Jaswinder Kaur" },
+            { year: "2024", title: "Genomic Modifications for Optimal Crop Health: Characteristics, Techniques and Consequences", publisher: "Neel Kamal Prakashan", isbn: "978-93-93248-87-9", coauthors: "Gaurav Kumar, Sanjay Singh, Ragib Husain" },
+            { year: "2024", title: "Emerging Trends in Ecology: New Approaches and Future Research", publisher: "Neel Kamal Prakashan", isbn: "978-93-93248-87-9", coauthors: "Ragib Husain, Sharfa Naaz, Sanjay Singh, Gaurav Kumar" },
+            { year: "2024", title: "Environmental Degradation in an Era of Climate Change: Threats to Sustainability and Human Life", publisher: "Book Saga Publications", isbn: "978-81-968885-0-3", coauthors: "Ragib Husain, Sharfa Naaz, Sanjay Singh, Gaurav Kumar" },
+            { year: "2024", title: "Climate Change", publisher: "Book Saga Publications", isbn: "978-81-968885-0-3", coauthors: "Anshul Jaiswal" },
+            { year: "2024", title: "Cultivating Tomorrow: Shaping the Future of Agriculture, Nourishing the Future with Agriculture", publisher: "Book Saga Publications", isbn: "978-81-968885-0-3", coauthors: "Ragib Husain, Sanjay Singh, Gaurav Kumar" },
+            { year: "2024", title: "Paramylon Marvels: Enhancing Plant Productivity and Resilience", publisher: "Academic Press", isbn: "978-0-443-15884-1", coauthors: "Sharfa Naaz, Abdul Raheem, Mohammad Amir, Puhpanjali Yadav, Ragib Husain, Mohammad Israil Ansari" },
+            { year: "2023", title: "NTA CUET-PG Botany [M.Sc. Botany Entrance Exam MCQ Book] with Detailed Answer and Explanation", publisher: "Agam Publishers", isbn: "978-93-6038-982-6", coauthors: "Jaswinder Kaur" },
+            { year: "2022", title: "Objective Botany: Learn Botany through MCQs (3rd ed.)", publisher: "Agam Publishers", isbn: "978-93-5717-881-5", coauthors: "Jaswinder Kaur, Santhosh Kumar" },
+            { year: "2021", title: "Objective Botany: Learn Botany through MCQs (2nd ed.)", publisher: "Agam Publishers", isbn: "978-93-5566-269-9", coauthors: "Jaswinder Kaur, Santhosh Kumar" },
+            { year: "2021", title: "Banaras Hindu University: Topic Wise Solved Question Papers [2008–2020]", publisher: "Agam Publishers", isbn: "978-93-5526-193-9", coauthors: "Jaswinder Kaur" }
+        ],
+        publications: [
+            { year: "2024", title: "Phyllanthus rheedei (Phyllanthaceae): A New Record for the Flora of Uttar Pradesh, India", journal: "Indian Journal of Forestry", issn: "0971-9431", coauthors: "Raghvendra Singh, Ragib Husain, Neeraj Pal Malik" },
+            { year: "2024", title: "Muntingia calabura (Muntingiaceae): A New Generic Record to the Flora of Uttar Pradesh, India", journal: "Plant Archives", issn: "0972-5210", coauthors: "Balmukund Chaurasia, Raghvendra Singh, Shailendra Kumar Gupta" },
+            { year: "2024", title: "Twinner and Tendrillar Climber Wealth of Varanasi District, Uttar Pradesh, India, with Special Emphasis on Climber-Based Antimicrobials", journal: "Plant Archives", issn: "0972-5210", coauthors: "Soumyadeep Rajwar, Raghvendra Singh, Balmukund Chaurasia" },
+            { year: "2023", title: "Additions to the Flora of Chandra Prabha Wildlife Sanctuary, Uttar Pradesh, India", journal: "Indian Forester", issn: "0019-4816", coauthors: "Soumyadeep Rajwar, Raghvendra Singh" },
+            { year: "2022", title: "Neokamalomyces indicus gen. nov., sp. nov. (Mycosphaerellaceae) — A Septoria-like Genus from India", journal: "Phytotaxa", issn: "1179-3155", coauthors: "Sanjay Yadav, Sanjeet Kumar Verma, Raghvendra Singh, Balmukund Chaurasia, Paras Nath Singh, Shambhu Kumar" },
+            { year: "2021", title: "First Record of Lindernia dubia (Linderniaceae) from Uttar Pradesh, India", journal: "Indian Journal of Forestry", issn: "0971-9431", coauthors: "Soumyadeep Rajwar, Shreya Chaudhury, Raghvendra Singh" },
+            { year: "2021", title: "Physalis pruinosa L., a Highly Invasive Species: New Distributional Records from Uttar Pradesh, India", journal: "Plant Archives", issn: "0972-5210", coauthors: "Raghvendra Singh" },
+            { year: "2021", title: "Morphology and Phylogeny of a New Species, Pseudocercospora haldinae (Mycosphaerellaceae) on Haldina cordifolia from India", journal: "Phytotaxa", issn: "1179-3155", coauthors: "Sanjay Yadav, Sanjeet Kumar Verma, Raghvendra Singh, Archana Singh, Shambhu Kumar" },
+            { year: "2020", title: "Hewittia malabarica (Convolvulaceae): A New Record for the Flora of Uttar Pradesh, India", journal: "Indian Journal of Forestry", issn: "0971-9431", coauthors: "Balmukund Chaurasia, Shreya Chaudhury, Raghvendra Singh" },
+            { year: "2020", title: "A New Species of Podosphaera sect. Sphaerotheca subsect. Magnicellulatae from India and a Key to All Species Reported on Fabaceae", journal: "Phytotaxa", issn: "1179-3155", coauthors: "Sanjay Yadav, Sanjeet Kumar Verma, Raghvendra Singh, Prakash Kushwaha" },
+            { year: "2018", title: "Morpho-plasticity in Rhododendron lepidotum Wall. ex G. Don (Ericaceae) along Altitudinal Gradients and Comments on Species Complex", journal: "Pleione", issn: "0973-9467", coauthors: "Debabrata Maity" },
+            { year: "2018", title: "Basilicum polystachyon (L.) Moench (Lamiaceae): A Rare Medicinal Plant and Its Addition to the Flora of Haryana and Uttarakhand", journal: "Journal of Economy, Environment and Society", coauthors: "Shreya Chaudhuri, G. G. Maiti, Manasi Mandal" }
+        ],
+        presentations: [
+            "Presented an oral paper, “Intellectual Property Rights (IPR)”, at the National Workshop & Exhibition on Intellectual Property Rights (IPR 2025), sponsored by the Council of Science and Technology, Uttar Pradesh (UPCST) and organised by the Department of Zoology, Bareilly College, Bareilly, 26 March 2025.",
+            "Participated in the one-day International Webinar on Plant Nomenclature, organised by the Department of Botany with the IQAC, Arts, Commerce and Science College, Nandgaon, Nashik, Maharashtra, 15 December 2021.",
+            "Participated in the International Webinar on Dynamics of Microbes and Plants (WDMP-2021), organised by the Centre of Advanced Study in Botany, Institute of Science, Banaras Hindu University, Varanasi, 22–23 February 2021.",
+            "Participated in the International Webinar on Prospects of Natural Products on Human Health in the Current Scenario, organised by the Department of Botany, Mahila Mahavidyalaya, Banaras Hindu University, Varanasi, 24 June 2020.",
+            "Participated in the Workshop on Taxonomy of Vascular Plants: Principles & Practices, organised by CAS, Department of Botany, University of Calcutta, Kolkata, 5–12 March 2018.",
+            "Attended the National Seminar on Recent Advancement in Cryptogamic Botany and the 16th Probir Chatterjee Memorial Lecture, organised by the Probir Chatterjee Research Foundation and CAS, Department of Botany, University of Calcutta, Kolkata, 2 February 2018.",
+            "Presented a poster, “Morphological Variations of Rhododendron lepidotum Wall. ex G. Don (Ericaceae) and Comments on the Names Used under the Species”, at the XXVII Annual Conference of the Indian Association for Angiosperm Taxonomy and the International Symposium on Plant Systematics: Priorities and Challenges, organised by the Department of Botany, University of Delhi, 10–12 November 2017.",
+            "Presented a poster, “Impact of DNA Sequence Data on the Taxonomy of Fungi”, at the National Conference on Emerging Trends in Fungal Biology and Plant Protection (ETFFPP-2016) and the 42nd Annual Meeting of the Mycological Society of India, organised by the Centre of Advanced Study in Botany, Institute of Science, Banaras Hindu University, Varanasi, 16–18 February 2016."
+        ]
     }
 ];
 
@@ -382,30 +472,40 @@ const faculty = [
                </div>`).join('')}</dl>`
         : '';
 
-    const publicationList = (list) => Array.isArray(list) && list.length
+    // Books and papers share one citation layout; only the source of
+    // publication and the identifier printed after it differ.
+    const citationList = (list, sourceKey, idKey, idLabel) => Array.isArray(list) && list.length
         ? `<ol class="publication-list">${list.map((item) => `
                <li>
                    <span class="publication-year">${esc(item.year)}</span>
                    <span class="publication-body">
                        <span class="publication-title">${esc(item.title)}</span>
                        <span class="publication-meta">
-                           ${esc(item.journal)}${item.issn ? ` &middot; ISSN ${esc(item.issn)}` : ''}
+                           ${esc(item[sourceKey])}${item[idKey] ? ` &middot; ${idLabel} ${esc(item[idKey])}` : ''}
                            ${item.coauthors ? ` &middot; with ${esc(item.coauthors)}` : ''}
                        </span>
                    </span>
                </li>`).join('')}</ol>`
         : '';
 
+    const publicationList = (list) => citationList(list, 'journal', 'issn', 'ISSN');
+    const bookList        = (list) => citationList(list, 'publisher', 'isbn', 'ISBN');
+
+    // A count is appended to the two long lists so the reader knows the
+    // size of the section before scrolling it.
+    const counted = (title, list) =>
+        `${title}${Array.isArray(list) ? ` (${list.length})` : ''}`;
+
     const extraMarkup = (person) => [
         block('Education', educationList(person.education)),
         block('Research Interests', paragraphs(person.research)),
         block('Teaching', paragraphs(person.teaching)),
         block('Honours & Awards', bullets(person.awards)),
+        block('Public & University Service', bullets(person.service)),
         block('Publications & Academic Activities', activityGrid(person.activities)),
-        block(
-            `Published Papers${Array.isArray(person.publications) ? ` (${person.publications.length})` : ''}`,
-            publicationList(person.publications)
-        )
+        block(counted('Books & Chapters', person.books), bookList(person.books)),
+        block(counted('Published Papers', person.publications), publicationList(person.publications)),
+        block('Seminars & Conferences', bullets(person.presentations))
     ].join('');
 
     /* -- cards --------------------------------------------- */
