@@ -59,6 +59,8 @@ and reproduced without alteration. Nothing on the site has been invented.
 | [`bcb.ac.in/contact-us`](https://bcb.ac.in/contact-us/) | Postal address, College office phone and e-mail, office hours |
 | Faculty profile form supplied by Dr. (Mrs.) Shalini Saxena (received 2026-08-28) | Her qualifications, specialization, education, research interests, teaching experience, award, activity counts, 28 published papers, and her full-resolution photograph |
 | Eight photographs supplied by the Department (received 2026-08-28) | The whole of the Gallery section |
+| Twelve portraits of retired faculty supplied by the Department (received 2026-08-28) | The Torch Bearers block in the Gallery section |
+| Department history supplied by the Department (received 2026-08-28) | Year of establishment (1948), the founders, the start of postgraduate teaching in 1977, the doctorates awarded and the research projects completed |
 | Street address supplied by the Department (received 2026-08-28) | First Kaalibadi, Rampur Garden — the Contact card, the map panel and the footer |
 | Faculty profile form supplied by Dr. Vinay Kumar Singh (received 2026-08-28) | His title, qualifications, specialization, contact details, education, research interests, teaching experience, Board of Studies membership, activity counts, 13 books and chapters, 12 published papers, 8 seminar and conference entries, and his full-resolution photograph |
 
@@ -69,13 +71,14 @@ underline, and has **not** been guessed at:
 
 | Where | What |
 |---|---|
-| `index.html` — Hero, About | Department introduction, description, academic focus, teaching, laboratory learning, research |
-| `index.html` — Department at a glance | Established year, number of laboratories |
+| `index.html` — Hero, About | Academic focus, laboratory details, and the Department's current research activity. The founding, the start of postgraduate teaching, the doctorates awarded and the projects completed are now filled in. |
+| `index.html` — Department at a glance | Number of laboratories (the established year, 1948, is filled in) |
 | `index.html` — Head of Department | Qualification, specialization, message from the Head |
 | `index.html` — Facilities | Description of each facility (or remove cards that do not apply) |
 | `index.html` — Highlights | Number of laboratories |
 | `js/faculty.js` | `qualification` and `specialization` for every member **except Dr. (Mrs.) Shalini Saxena and Dr. Vinay Kumar Singh**; contact details for the three still listed as "Shri" |
 | `js/staff.js` | The whole `staff` array — see below |
+| `js/gallery.js` | The **names** of all twelve Torch Bearers. The portraits were supplied without them, so each one reads `[Name to be provided]`. |
 
 ### Three points to reconcile with the Department
 

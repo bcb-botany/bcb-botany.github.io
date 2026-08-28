@@ -336,3 +336,135 @@ const gallery = [
 
     show(0, false);
 })();
+
+/* -------------------------------------------------------------
+   Torch Bearers
+
+   The twelve portraits below were supplied by the Department on
+   2026-08-28 with no names attached, so every name is bracketed and
+   shows on the site as awaiting information. Fill the names in here
+   and the brackets and their styling disappear on their own.
+
+   Each entry accepts:
+     id      unique number
+     image   path to the portrait, relative to index.html
+     name    the member's name, as the Department writes it
+     alt     description for screen readers, used when the
+             photograph cannot be loaded
+------------------------------------------------------------- */
+
+const torchBearers = [
+    {
+        id: 1,
+        image: "assets/images/torch-bearers/torch-bearer-01.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 2,
+        image: "assets/images/torch-bearers/torch-bearer-02.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 3,
+        image: "assets/images/torch-bearers/torch-bearer-03.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 4,
+        image: "assets/images/torch-bearers/torch-bearer-04.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 5,
+        image: "assets/images/torch-bearers/torch-bearer-05.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 6,
+        image: "assets/images/torch-bearers/torch-bearer-06.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 7,
+        image: "assets/images/torch-bearers/torch-bearer-07.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 8,
+        image: "assets/images/torch-bearers/torch-bearer-08.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 9,
+        image: "assets/images/torch-bearers/torch-bearer-09.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 10,
+        image: "assets/images/torch-bearers/torch-bearer-10.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 11,
+        image: "assets/images/torch-bearers/torch-bearer-11.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    },
+    {
+        id: 12,
+        image: "assets/images/torch-bearers/torch-bearer-12.jpg",
+        name: "[Name to be provided]",
+        alt: "Portrait of a retired member of the faculty of the Department of Botany."
+    }
+];
+
+/* ------------------------------------------------------------
+   The Torch Bearers grid
+------------------------------------------------------------ */
+(() => {
+    'use strict';
+
+    const grid = document.getElementById('torchBearersGrid');
+    if (!grid) return;
+
+    const esc = (value = '') => String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    // A name still wrapped in [brackets] is shown as awaiting official
+    // data, the same as the bracketed fields on the faculty cards.
+    const isPlaceholder = (value = '') => /^\s*\[.*\]\s*$/.test(String(value));
+    const field = (value) => isPlaceholder(value)
+        ? `<span class="placeholder">${esc(value)}</span>`
+        : esc(value);
+
+    grid.innerHTML = torchBearers.map((person) => `
+        <figure class="torch-bearer-card">
+            <div class="torch-bearer-portrait" data-media>
+                <img src="${esc(person.image)}" alt="${esc(person.alt)}"
+                     width="240" height="240" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="torch-bearer-name">${field(person.name)}</figcaption>
+        </figure>`).join('');
+
+    // A portrait that fails to load leaves a plain frame rather than a
+    // broken image icon.
+    grid.querySelectorAll('img').forEach((img) => {
+        const flag = () => img.closest('[data-media]').classList.add('is-missing');
+        img.addEventListener('error', flag);
+        if (img.complete && img.naturalWidth === 0) flag();
+    });
+})();
