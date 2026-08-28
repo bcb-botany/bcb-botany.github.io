@@ -1357,7 +1357,7 @@ body.is-locked { overflow: hidden; }
 .map-note {
     position: relative;
     text-align: center;
-    max-width: 30ch;
+    max-width: 38ch;      /* wide enough to keep the postcode on one line */
 }
 .map-pin {
     display: block;
