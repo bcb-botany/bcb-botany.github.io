@@ -32,7 +32,7 @@ python tools/prepare_gallery.py
 
 This measures every photograph and writes `tools/review.html`. Open that file
 in your browser. You get one card per photograph with a large thumbnail, a
-**Keep** tick-box and a **Caption** field. Click any photograph to see it full
+**Keep** tick-box and a **Description** field. Click any photograph to see it full
 size.
 
 Photographs that look questionable start **unticked**, with the reason shown:
@@ -56,11 +56,13 @@ its side and there is nothing for the software to read. Press **Rotate** on a ca
 until it looks right — it cycles 90°, 180°, 270° and back — and the photograph is
 turned for real when it is published.
 
-Write each caption as it should read under the photograph on the site,
-describing what it shows — *"Students planting a sapling in the departmental
-garden"*. Don't claim a date or an occasion you aren't sure of.
+**The gallery shows no captions**, so the description is never printed on the
+page. It does two things: it names the file, and it becomes the alt text a
+screen reader reads aloud. Write what is in the frame — *"Students planting a
+sapling in the departmental garden"*. Don't claim a date or an occasion you
+aren't sure of.
 
-Your ticks and captions are saved in the browser as you go, so you can close
+Your ticks and descriptions are saved in the browser as you go, so you can close
 the page and come back to it. When you're done press **Download
 selection.json** and move that file into the `tools` folder.
 
@@ -106,10 +108,10 @@ git clean -i botany-department/assets/images/gallery/
 - **Nothing is overwritten.** A name already in use gets `-2`, `-3` and so on.
   Running the same selection twice gives you duplicates rather than clobbering
   anything, so check `git status` afterwards.
-- **A ticked photograph with no caption** is published with
-  `[Caption to be provided]`, which shows on the site in the same
-  awaiting-information style as the bracketed fields elsewhere. It is meant to
-  be visible and temporary — fill it in in `js/gallery.js`.
+- **A ticked photograph with no description** is published with the general alt
+  text, *"Photograph from the Department of Botany, Bareilly College"*. Nothing
+  shows on the page either way, but it is worth filling in properly in
+  `js/gallery.js` for anyone using a screen reader.
 - **Past about 25 photographs a carousel stops working well**, since a visitor
   has to click through them one at a time to find anything. `apply_gallery.py`
   says so when you cross that line. At that point the Gallery section is better

@@ -15,6 +15,10 @@ The selection file is looked for in this order:
     2. tools/selection.json
     3. the newest selection*.json in your Downloads folder
 
+The gallery shows no captions, so the description you type is used for two
+things only: it names the file, and it becomes the alt text a screen reader
+reads aloud.
+
 Photographs are resized to at most 1600px on the long edge and saved as JPEG.
 That is a large enough image for the carousel on any screen and keeps the page
 light. EXIF is not copied across, so camera and GPS tags in phone photographs
@@ -51,7 +55,8 @@ MAX_EDGE = 1600
 QUALITY = 82
 CAROUSEL_COMFORTABLE = 25       # past this a carousel stops being browsable
 
-PLACEHOLDER = "[Caption to be provided]"
+# Used when a photograph is published without a description of its own.
+NEUTRAL_ALT = "Photograph from the Department of Botany, Bareilly College."
 
 STOPWORDS = {
     "a", "an", "the", "of", "in", "on", "at", "to", "and", "with", "for",
@@ -120,15 +125,14 @@ def existing_ids(source):
     return [int(m) for m in re.findall(r"^\s{8}id:\s*(\d+),\s*$", source, re.M)]
 
 
-def entry_block(entry_id, rel_path, caption, alt):
+def entry_block(entry_id, rel_path, alt):
     return (
         "    {\n"
         "        id: %d,\n"
         '        image: "%s",\n'
-        '        caption: "%s",\n'
         '        alt: "%s"\n'
         "    }"
-    ) % (entry_id, js_string(rel_path), js_string(caption), js_string(alt))
+    ) % (entry_id, js_string(rel_path), js_string(alt))
 
 
 def main():
@@ -163,8 +167,11 @@ def main():
             print("  ! missing from _incoming, skipped: %s" % item["file"])
             continue
 
-        caption = (item.get("caption") or "").strip() or PLACEHOLDER
-        slug = slugify("" if caption == PLACEHOLDER else caption, item["file"])
+        # The description names the file and is what a screen reader reads.
+        # Nothing prints it on the page: the photographs carry no captions.
+        described = (item.get("caption") or "").strip()
+        alt = described or NEUTRAL_ALT
+        slug = slugify(described, item["file"])
         out = unique_path(GALLERY_DIR, slug)
         rel = "assets/images/gallery/" + os.path.basename(out)
 
@@ -195,9 +202,7 @@ def main():
                  img.size[0], img.size[1],
                  ("  turned %d" % turn) if turn else "", note))
 
-        # The alt text defaults to the caption, which describes the photograph
-        # accurately; edit it in gallery.js if a fuller description is wanted.
-        blocks.append(entry_block(next_id, rel, caption, caption))
+        blocks.append(entry_block(next_id, rel, alt))
         written.append(out)
         next_id += 1
 
@@ -221,18 +226,16 @@ def main():
         open(GALLERY_JS, "wb").write(data)
 
     total = already + len(blocks)
-    placeholders = sum(1 for b in blocks if PLACEHOLDER in b)
+    undescribed = sum(1 for b in blocks if NEUTRAL_ALT in b)
 
     print("\n%s%d photograph(s) added - the gallery now holds %d."
           % ("[dry run] " if args.dry_run else "", len(blocks), total))
 
-    if placeholders:
-        print("\n%d entr%s carr%s %s and will show as awaiting-information "
-              "on the site. Edit the caption in js/gallery.js."
-              % (placeholders,
-                 "y" if placeholders == 1 else "ies",
-                 "ies" if placeholders == 1 else "y",
-                 PLACEHOLDER))
+    if undescribed:
+        print("\n%d photograph(s) went in without a description, so they carry the\n"
+              "general one. Nothing shows on the page either way - the gallery has no\n"
+              "captions - but a screen reader reads the alt text, so it is worth\n"
+              "filling in later in js/gallery.js." % undescribed)
 
     if total > CAROUSEL_COMFORTABLE:
         print("\nNote: %d slides is a lot for a carousel - a visitor has to click "

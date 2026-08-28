@@ -188,7 +188,7 @@ def main():
           % (len(items), flagged, len(items) - flagged))
     print("\nNext:")
     print("  1. Open  %s  in your browser" % REVIEW)
-    print("  2. Tick the keepers and give each one a caption")
+    print("  2. Tick the keepers and describe each one")
     print("  3. Press 'Download selection.json'")
     print("  4. Run:  python tools/apply_gallery.py")
 
@@ -273,16 +273,17 @@ REVIEW_TEMPLATE = r"""<!DOCTYPE html>
 
 <div class="wrap">
   <p class="hint">
-    <b>Tick what is worth publishing, and give each ticked photograph a caption.</b>
+    <b>Tick what is worth publishing, and describe each ticked photograph.</b>
     Flagged photographs start unticked - a flag is a suggestion, not a verdict, so tick one
     back on whenever you disagree. Click any photograph to see it full size.
     <b>Check which way up each one is</b> - photographs
     that arrive over WhatsApp often lose the tag that says how the camera was held, so a
     landscape photograph can come through on its side. Press <b>Rotate</b> until it looks
     right; the photograph is turned for real when it is published.
-    Write the caption as it should read under the photograph on the site, describing what it
-    shows: <i>"Students planting a sapling in the departmental garden"</i>. Your ticks and
-    captions are remembered in this browser, so you can close the page and come back.
+    The gallery shows no captions, so the description is not printed on the page - it names
+    the file and is what a screen reader reads aloud. Write what is in the frame:
+    <i>"Students planting a sapling in the departmental garden"</i>. Your ticks and
+    descriptions are remembered in this browser, so you can close the page and come back.
     When you are done press <b>Download selection.json</b>, put that file in the
     <code>tools</code> folder, and run <code>python tools/apply_gallery.py</code>.
   </p>
@@ -331,7 +332,7 @@ grid.innerHTML = ITEMS.map((it, i) => `
         ${(it.bytes / 1048576).toFixed(1)} MB
       </div>
       <div>
-        <span class="lab">Caption</span>
+        <span class="lab">Description</span>
         <input type="text" data-caption="${i}" value="${esc(it.caption)}"
                placeholder="What the photograph shows">
       </div>
@@ -379,7 +380,7 @@ const refresh = () => {
   const missing = ITEMS.filter(i => i.keep && !i.caption.trim()).length;
   document.getElementById('count').textContent =
     `${kept} of ${ITEMS.length} ticked` +
-    (missing ? ` - ${missing} still ${missing === 1 ? 'needs' : 'need'} a caption` : '');
+    (missing ? ` - ${missing} still ${missing === 1 ? 'needs' : 'need'} a description` : '');
   persist();
 };
 
@@ -427,9 +428,9 @@ document.getElementById('save').onclick = () => {
   if (!kept.length) { alert('Nothing is ticked yet.'); return; }
   const missing = kept.filter(i => !i.caption.trim());
   if (missing.length && !confirm(
-        missing.length + ' ticked photograph(s) have no caption.\n\n' +
-        'They will be written with a [Caption to be provided] placeholder ' +
-        'that shows as awaiting-information on the site. Download anyway?')) return;
+        missing.length + ' ticked photograph(s) have no description.\n\n' +
+        'Nothing shows on the page either way, but a screen reader will only get a ' +
+        'general description of them. Download anyway?')) return;
 
   const blob = new Blob([JSON.stringify({
     generated: new Date().toISOString(),

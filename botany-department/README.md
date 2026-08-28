@@ -97,15 +97,17 @@ underline, and has **not** been guessed at:
    been transcribed as given rather than corrected. Worth checking with him before the
    page goes live.
 
-### About the gallery captions
+### About the gallery photographs
 
-The eight gallery photographs arrived without dates, event names or the names of
-anyone in them. Their captions therefore describe **only what each photograph plainly
-shows** — "a felicitation in the departmental garden", not a named occasion — and no
-date has been attached to any of them. When the Department confirms what each
-photograph records, edit the `caption` text in `js/gallery.js`; nothing else needs to
-change. The one photograph clearly older than the rest is captioned simply as being
-from earlier years, because its year was not supplied.
+**The gallery carries no captions.** The photographs arrived without dates, event
+names or the names of anyone in them, so there was nothing to caption them with that
+would not have been a guess. They are shown on their own, with a counter.
+
+Each entry still carries `alt` text. Nothing prints it on the page; a screen reader
+reads it aloud, and it appears if a file ever fails to load. It describes **only what
+the photograph plainly shows**. Where the Department has not said what a photograph
+records, its alt text is the general *"Photograph from the Department of Botany,
+Bareilly College"* rather than an invented description.
 
 ### About the photographs
 
@@ -204,14 +206,13 @@ caption, the counter and the thumbnail strip are all generated from it.
 {
     id: 1,
     image: "assets/images/gallery/department-gathering.jpg",
-    caption: "Faculty, staff and guests gathered outside the Department of Botany",
     alt: "A large group of faculty, staff and guests standing outside the ..."
 }
 ```
 
 - Order in the array is the order in the carousel.
-- `caption` is the line printed under the photograph; `alt` is read aloud by screen
-  readers and shown if the file is missing. Write both in plain characters.
+- `alt` is not printed on the page — the gallery shows no captions. It is read aloud
+  by screen readers and shown if the file is missing. Write it in plain characters.
 - Photographs of different shapes can sit side by side. Each is fitted **whole** inside
   the stage rather than cropped to it, so a tall photograph keeps its top and bottom and
   simply sits narrower against the dark ground.
@@ -234,9 +235,8 @@ where you tick the keepers and type their captions; the second resizes only thos
 writes them into `gallery.js` for you. They are maintenance tools run on your own
 machine — **the website still has no build step**, and you never have to use them.
 
-A caption left empty is published as `[Caption to be provided]` and shows in the same
-awaiting-information style as the bracketed fields elsewhere on the site, so an
-unfinished caption is visible rather than silently wrong.
+A photograph published without a description gets the general alt text rather than a
+guess at what it shows.
 
 ## 7. Adding photographs
 

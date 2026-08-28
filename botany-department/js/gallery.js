@@ -3,15 +3,17 @@
    Department of Botany, Bareilly College, Bareilly
    -------------------------------------------------------------
    HOW TO UPDATE THIS SECTION
-   Edit only the GALLERY array below. The carousel, the captions,
-   the counter and the thumbnail strip are all generated from it.
+   Edit only the GALLERY array below. The carousel, the counter
+   and the thumbnail strip are all generated from it.
 
    Each entry accepts:
      id        unique number
      image     path to the photograph, relative to index.html
-     caption   the line printed under the photograph
-     alt       description for screen readers and for the case
-               where the photograph fails to load
+     alt       what the photograph shows. Nothing prints it on the
+               page - the photographs are shown without captions -
+               but a screen reader reads it aloud, and it appears
+               if the file ever fails to load. Write it as a plain
+               description of what is in the frame.
 
    To add a photograph:
      1. Save it into assets/images/gallery/ as a JPEG. Anything up
@@ -30,195 +32,165 @@
    -------------------------------------------------------------
    WHERE THIS DATA CAME FROM
 
-   The eight photographs were supplied by the Department on
-   2026-08-28. The captions below describe only what each
-   photograph plainly shows — no date, event name, or person has
-   been attached to any of them, because none was supplied with
-   the images. When the Department confirms the occasion and date
-   for each one, replace the caption text; that is the only edit
-   needed, and nothing else on the page has to change.
+   The photographs were supplied by the Department on 2026-08-28.
+   They are shown without captions. The alt text describes only
+   what each photograph plainly shows - no date, event name or
+   person has been attached to any of them, because none was
+   supplied with the images. Where the Department has not said
+   what a photograph records, its alt text is the general one
+   below rather than a guess.
    ============================================================= */
 
 const gallery = [
     {
         id: 1,
         image: "assets/images/gallery/department-gathering.jpg",
-        caption: "Faculty, staff and guests gathered outside the Department of Botany",
         alt: "A large group of faculty, staff and guests standing outside the Department of Botany building, beneath its signboard and arched brick facade."
     },
     {
         id: 2,
         image: "assets/images/gallery/faculty-lawn.jpg",
-        caption: "Departmental faculty on the lawn behind the Botany block",
         alt: "Nine members of the departmental faculty standing in a line on the lawn, in front of the red brick Botany block and its garden beds."
     },
     {
         id: 3,
         image: "assets/images/gallery/felicitation-garden.jpg",
-        caption: "A felicitation in the departmental garden",
         alt: "Seven members of the Department standing together in the garden, two of them holding bouquets, with a flowering tree behind them."
     },
     {
         id: 4,
         image: "assets/images/gallery/tree-plantation-students.jpg",
-        caption: "Students planting a sapling in the departmental garden",
         alt: "Five students kneeling around a newly planted sapling in the departmental garden while a member of the faculty looks on."
     },
     {
         id: 5,
         image: "assets/images/gallery/sapling-plantation.jpg",
-        caption: "Planting a sapling on the College campus",
         alt: "Three people kneeling on the ground, firming the soil around a freshly planted sapling on the College campus."
     },
     {
         id: 6,
         image: "assets/images/gallery/examination-hall.jpg",
-        caption: "Invigilation in the College examination hall",
         alt: "Four members of the Department seated at a bench in the examination hall while students write at the rows of desks behind them."
     },
     {
         id: 7,
         image: "assets/images/gallery/faculty-group-archive.jpg",
-        caption: "A departmental group photograph from earlier years",
         alt: "An older group photograph of sixteen members of the Department, seated and standing in two rows on the lawn before the College building."
     },
     {
         id: 8,
         image: "assets/images/gallery/college-clock-tower.jpg",
-        caption: "The clock tower of Bareilly College",
         alt: "The red brick clock tower of Bareilly College rising above the trees of the campus against a bright sky."
     },
     {
         id: 9,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-17-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 10,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-18-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 11,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-19-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 12,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-19-pm-2.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 13,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-19-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 14,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-22-pm-2.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 15,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-23-pm-2.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 16,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-23-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 17,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-25-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 18,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-25-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 19,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-26-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 20,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-29-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 21,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-31-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 22,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-33-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 23,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-35-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 24,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-35-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 25,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-37-pm-2.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 26,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-37-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 27,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-39-pm-2.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 28,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-45-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 29,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-47-pm-1.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     },
     {
         id: 30,
         image: "assets/images/gallery/whatsapp-image-2026-08-28-at-9-49-48-pm.jpg",
-        caption: "[Caption to be provided]",
-        alt: "[Caption to be provided]"
+        alt: "Photograph from the Department of Botany, Bareilly College."
     }
 ];
 
@@ -231,7 +203,6 @@ const gallery = [
     const root    = document.getElementById('galleryCarousel');
     const stage   = document.getElementById('galleryStage');
     const thumbs  = document.getElementById('galleryThumbs');
-    const caption = document.getElementById('galleryCaption');
     const count   = document.getElementById('galleryCount');
     const empty   = document.getElementById('galleryEmpty');
     const prev    = document.getElementById('galleryPrev');
@@ -252,20 +223,10 @@ const gallery = [
     if (!gallery.length) {
         root.hidden = true;
         if (thumbs) thumbs.hidden = true;
-        if (caption) caption.hidden = true;
         if (count) count.hidden = true;
         if (empty) empty.hidden = false;
         return;
     }
-
-    // A caption still wrapped in [brackets] is marked as awaiting official
-    // data, the same as the bracketed fields on the faculty cards. The
-    // gallery tool writes one when a photograph is published without a
-    // caption of its own.
-    const isPlaceholder = (value = '') => /^\s*\[.*\]\s*$/.test(String(value));
-    const field = (value) => isPlaceholder(value)
-        ? `<span class="placeholder">${esc(value)}</span>`
-        : esc(value);
 
     const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -283,7 +244,7 @@ const gallery = [
     thumbs.innerHTML = gallery.map((item, i) => `
         <button class="gallery-thumb${i === 0 ? ' is-active' : ''}" type="button"
                 data-thumb="${i}" ${i === 0 ? 'aria-current="true"' : ''}
-                aria-label="Show photograph ${i + 1}: ${esc(item.caption)}">
+                aria-label="Show photograph ${i + 1} of ${gallery.length}">
             <img src="${esc(item.image)}" alt="" loading="lazy" decoding="async">
         </button>`).join('');
 
@@ -326,8 +287,7 @@ const gallery = [
             else tab.removeAttribute('aria-current');
         });
 
-        caption.innerHTML  = field(gallery[target].caption);
-        count.textContent   = `${target + 1} / ${total}`;
+        count.textContent = `${target + 1} / ${total}`;
 
         // Keep the active thumbnail in view on narrow screens.
         if (scrollThumb) {
