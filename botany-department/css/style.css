@@ -812,7 +812,7 @@ body.is-locked { overflow: hidden; }
 }
 .detail-row {
     display: grid;
-    grid-template-columns: minmax(140px, 200px) 1fr;
+    grid-template-columns: 140px 1fr;
     gap: 1rem;
     padding: 1rem 0;
     background: var(--surface);
@@ -825,8 +825,18 @@ body.is-locked { overflow: hidden; }
     color: var(--muted);
     padding-top: 0.22rem;
 }
-.detail-row dd { color: var(--text); }
-.detail-row dd a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.detail-row dd {
+    color: var(--text);
+    min-width: 0;
+}
+.detail-row dd a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: break-word;   /* long e-mail addresses, not the prose beside them */
+}
+
+.nowrap { white-space: nowrap; }
 
 .hod-message {
     margin-top: var(--space-4);
@@ -1379,7 +1389,8 @@ body.is-locked { overflow: hidden; }
 .contact-heading { font-size: 1.6rem; margin-bottom: 0.9rem; }
 .contact-address {
     color: var(--muted);
-    line-height: 1.9;
+    font-size: 0.95rem;
+    line-height: 1.75;
     margin-bottom: var(--space-3);
 }
 .contact-note {
@@ -1393,35 +1404,54 @@ body.is-locked { overflow: hidden; }
 
 .contact-map {
     position: relative;
-    min-height: 280px;
+    min-height: 420px;          /* keeps the marker clear of the card when stacked */
     display: flex;
-    align-items: center;
+    align-items: flex-end;      /* the card sits low, leaving the campus visible */
     justify-content: center;
     padding: var(--space-4);
     background: var(--surface-alt);
     border: 1px solid var(--border);
     overflow: hidden;
 }
-.map-lines {
+.map-image {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    color: rgba(27, 67, 50, 0.14);
+    object-fit: cover;          /* crops evenly, so 50%/50% stays the located point */
+    object-position: 50% 50%;
 }
 .map-note {
-    position: relative;
+    position: relative;   /* lifts the card above the imagery */
     text-align: center;
-    max-width: 38ch;      /* wide enough to keep the postcode on one line */
+    width: min(100%, 22rem);
+    padding: 1.4rem 1.5rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
 }
+/* centred on the coordinates the address geocodes to, which object-fit keeps put */
 .map-pin {
-    display: block;
-    width: 14px;
-    height: 14px;
-    margin: 0 auto 1rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: var(--primary);
-    box-shadow: 0 0 0 6px rgba(27, 67, 50, 0.12);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 6px rgba(27, 67, 50, 0.25), var(--shadow-sm);
+}
+.map-credit {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.4rem;
+    margin: 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.01em;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 .map-note p {
     margin: 0;
@@ -1804,7 +1834,7 @@ body.is-locked { overflow: hidden; }
 ------------------------------------------------------------ */
 @media (max-width: 1180px) {
     .hero-grid { grid-template-columns: 1fr 0.9fr; }
-    .detail-row { grid-template-columns: minmax(130px, 170px) 1fr; }
+    .detail-row { grid-template-columns: 130px 1fr; }
 }
 
 @media (max-width: 1024px) {
